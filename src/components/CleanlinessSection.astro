@@ -1,0 +1,95 @@
+---
+import { Image } from "astro:assets";
+import { SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-walnut" id="clean-standard">
+  <div class="container">
+    <div class="clean-grid">
+      <div class="clean-copy reveal">
+        <span class="eyebrow eyebrow-gold" data-i18n="cleanEyebrow">The La Preferida Difference</span>
+        <h2 class="section-title section-title-light" data-i18n="cleanTitle">
+          Spotless Aisles. Wiped Checkout Belts. Zero Shortcuts.
+        </h2>
+        <p class="section-intro section-intro-light" data-i18n="cleanLead">
+          Ask Roanoke shoppers why they drive across the valley to shop at La Preferida and one detail comes
+          up in review after review: how remarkably clean, fresh-smelling, and neatly organized every single
+          aisle is.
+        </p>
+
+        <div class="clean-pillars">
+          <div class="clean-pillar">
+            <span class="pillar-mark" aria-hidden="true">&#10003;</span>
+            <div>
+              <h3 data-i18n="clean1Title">Fresh Floors &amp; Dusted Shelves</h3>
+              <p data-i18n="clean1Text">
+                No sticky floors, no odd odors—just bright LED lighting, spotless tile walkways, and stocked
+                shelves wiped down with pride.
+              </p>
+            </div>
+          </div>
+
+          <div class="clean-pillar">
+            <span class="pillar-mark" aria-hidden="true">&#10003;</span>
+            <div>
+              <h3 data-i18n="clean2Title">Sanitized Checkout Between Customers</h3>
+              <p data-i18n="clean2Text">
+                Our cashiers routinely wipe down the register belt between shoppers—especially after fresh
+                meat purchases—so your produce and groceries stay spotless.
+              </p>
+            </div>
+          </div>
+
+          <div class="clean-pillar">
+            <span class="pillar-mark" aria-hidden="true">&#10003;</span>
+            <div>
+              <h3 data-i18n="clean3Title">Welcoming Bilingual Community Market</h3>
+              <p data-i18n="clean3Text">
+                Proudly Latino-owned, LGBTQ+ friendly, and staffed by helpful team members happy to assist in
+                Español or English whether you know every ingredient or are trying a recipe for the first time.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="amenities-pills">
+          <span class="amenity-pill" data-i18n="am1">Latino-Owned Small Business</span>
+          <span class="amenity-pill" data-i18n="am2">SNAP / EBT Accepted</span>
+          <span class="amenity-pill" data-i18n="am3">Wheelchair Accessible</span>
+          <span class="amenity-pill" data-i18n="am4">Good for Quick Visits</span>
+        </div>
+      </div>
+
+      <div class="clean-media-stack reveal">
+        <figure class="clean-photo-primary">
+          <Image
+            src={SHOP_IMAGES.aislePantry}
+            alt="Bright, spotless tiled aisle neatly stocked with Goya beans, San Marcos chiles, and Latin groceries at La Preferida"
+            widths={[480, 860]}
+            sizes="(max-width: 960px) 100vw, 46vw"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+          <figcaption data-i18n="cleanCap1">
+            Bright, neatly faced pantry aisles — spotless tile from front door to meat counter
+          </figcaption>
+        </figure>
+        <figure class="clean-photo-secondary">
+          <Image
+            src={SHOP_IMAGES.dairyLacteos}
+            alt="Spotless refrigerated dairy and queso coolers along the bright tiled walkway at La Preferida"
+            widths={[420, 720]}
+            sizes="(max-width: 960px) 100vw, 40vw"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+          <figcaption data-i18n="cleanCap2">
+            Lácteos o Quesos glass-door coolers kept cold, bright, and fully stocked daily
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,105 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, HOURS_ROWS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-walnut" id="visit">
+  <div class="container">
+    <div class="visit-grid">
+      <div class="visit-info reveal">
+        <span class="eyebrow eyebrow-gold" data-i18n="visitEyebrow">Location &amp; Hours</span>
+        <h2 class="section-title section-title-light" data-i18n="visitTitle">Visit Us on Williamson Road</h2>
+
+        <div class="visit-details">
+          <div class="visit-block">
+            <h3 data-i18n="addressHeading">Address</h3>
+            <p class="visit-address">
+              {BUSINESS.name}<br />
+              {BUSINESS.street}<br />
+              {BUSINESS.city}, {BUSINESS.state} {BUSINESS.zip}
+            </p>
+            <p class="visit-sub-note" data-i18n="parkingNote">
+              Front lot parking · Wheelchair accessible entrance &amp; spaces · Plus Code {BUSINESS.plusCode}
+            </p>
+          </div>
+
+          <div class="visit-block">
+            <h3 data-i18n="phoneHeading">Phone &amp; Payments</h3>
+            <p class="visit-phone">
+              <a href={BUSINESS.phoneHref}>{BUSINESS.phoneDisplay}</a>
+            </p>
+            <p class="visit-sub-note" data-i18n="paymentsNote">
+              SNAP / EBT · Credit &amp; Debit Cards · NFC Mobile Pay · Cash · Envíos de Dinero
+            </p>
+          </div>
+        </div>
+
+        <div class="hours-card">
+          <div class="hours-card-head">
+            <h3 data-i18n="hoursHeading">Hours of Operation</h3>
+            <span class="status-pill status-pill-sm js-open-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="js-status-text">Open 7 Days</span>
+            </span>
+          </div>
+          <dl class="hours-list" id="hours-list">
+            {
+              HOURS_ROWS.map((row) => (
+                <div class="hours-row" data-day={row.dayIndex}>
+                  <dt data-i18n={row.i18nKey}>{row.label}</dt>
+                  <dd>{row.hours}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div class="visit-cta-row">
+          <button type="button" class="btn btn-gold js-open-order" data-i18n="ctaMeatCounter">
+            Butcher Order
+          </button>
+          <a
+            href={BUSINESS.directionsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline-light"
+            data-i18n="openDirections"
+          >
+            Get Directions
+          </a>
+        </div>
+      </div>
+
+      <div class="visit-map-col reveal">
+        <div class="map-frame">
+          <iframe
+            title={`${BUSINESS.name} location map at ${BUSINESS.fullAddress}`}
+            src={BUSINESS.osmEmbedUrl}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          >
+          </iframe>
+        </div>
+        <div class="map-footer-card">
+          <Image
+            src={SHOP_IMAGES.exteriorParking}
+            alt="Tienda Y Carnicería Latina La Preferida storefront sign at 4720 Williamson Rd"
+            widths={[160, 260]}
+            sizes="76px"
+            format="webp"
+            quality={82}
+            class="map-thumb"
+            loading="lazy"
+          />
+          <div>
+            <strong data-i18n="mapCardTitle">Look for the Red &amp; Gold La Preferida Sign</strong>
+            <p data-i18n="mapCardSub">
+              Right on Williamson Road NW in North Roanoke—easy pull-in parking and marked accessible spots out
+              front.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

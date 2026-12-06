@@ -1,0 +1,117 @@
+---
+import { Image } from "astro:assets";
+import { DEPARTMENTS } from "../data/business";
+---
+
+<section class="section section-parchment" id="departments">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow eyebrow-burgundy" data-i18n="deptEyebrow">Latin Pantry &amp; Produce</span>
+        <h2 class="section-title" data-i18n="deptTitle">Much Larger Inside Than You Expect</h2>
+        <p class="section-intro" data-i18n="deptIntro">
+          First-time visitors are always surprised by how deep our selection runs: fresh tropical produce,
+          every dried chile and spice you need, Latin cheeses and cremas, multi-cultural pantry aisles, and
+          huge aluminum pots built to cook for a crowd.
+        </p>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Store department filters">
+        <button
+          type="button"
+          class="filter-pill is-active"
+          data-dept-filter="all"
+          role="tab"
+          aria-selected="true"
+          data-i18n="deptTabAll"
+        >
+          All
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-dept-filter="produce"
+          role="tab"
+          aria-selected="false"
+          data-i18n="deptTabProduce"
+        >
+          Produce
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-dept-filter="pantry"
+          role="tab"
+          aria-selected="false"
+          data-i18n="deptTabPantry"
+        >
+          Pantry &amp; Spices
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-dept-filter="dairy"
+          role="tab"
+          aria-selected="false"
+          data-i18n="deptTabDairy"
+        >
+          Dairy
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-dept-filter="home"
+          role="tab"
+          aria-selected="false"
+          data-i18n="deptTabHome"
+        >
+          Fiesta &amp; Pots
+        </button>
+      </div>
+    </div>
+
+    <div class="departments-grid" id="departments-grid">
+      {
+        DEPARTMENTS.map((dept) => (
+          <article class="dept-card reveal" data-dept={dept.filter}>
+            <div class="dept-card-media">
+              <Image
+                src={dept.image}
+                alt={dept.imageAlt}
+                widths={[420, 720]}
+                sizes="(max-width: 720px) 100vw, (max-width: 1080px) 50vw, 33vw"
+                format="webp"
+                quality={82}
+                loading="lazy"
+              />
+              <span class="dept-badge" data-i18n={dept.badgeKey}>{dept.badgeDefault}</span>
+            </div>
+            <div class="dept-card-body">
+              <h3 data-i18n={dept.titleKey}>{dept.titleDefault}</h3>
+              <p data-i18n={dept.descKey}>{dept.descDefault}</p>
+              <div class="dept-items" data-i18n={dept.itemsKey}>{dept.itemsDefault}</div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="onsite-strip reveal">
+      <div class="onsite-item">
+        <span class="onsite-kicker" data-i18n="onsite1Kicker">Envíos de Dinero</span>
+        <strong data-i18n="onsite1Title">In-Store Money Exchange &amp; Transfers</strong>
+        <p data-i18n="onsite1Text">Convenient money transfer counter available right in the back while you shop.</p>
+      </div>
+      <div class="onsite-item">
+        <span class="onsite-kicker" data-i18n="onsite2Kicker">Accepted Payments</span>
+        <strong data-i18n="onsite2Title">SNAP / EBT, Cards &amp; NFC Mobile Pay</strong>
+        <p data-i18n="onsite2Text">Tap to pay with your phone, debit, credit, cash, or SNAP/EBT benefits.</p>
+      </div>
+      <div class="onsite-item">
+        <span class="onsite-kicker" data-i18n="onsite3Kicker">Quick Visit</span>
+        <strong data-i18n="onsite3Title">Easy Access on Williamson Rd</strong>
+        <p data-i18n="onsite3Text">Wheelchair-accessible entrance and marked accessible parking right out front.</p>
+      </div>
+    </div>
+  </div>
+</section>

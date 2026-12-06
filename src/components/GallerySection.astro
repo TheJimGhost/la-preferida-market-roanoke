@@ -1,0 +1,73 @@
+---
+import { getImage, Image } from "astro:assets";
+import { GALLERY_PHOTOS } from "../data/business";
+
+const preparedPhotos = await Promise.all(
+  GALLERY_PHOTOS.map(async (photo) => {
+    const full = await getImage({
+      src: photo.image,
+      width: 1400,
+      format: "webp",
+      quality: 84,
+    });
+    return {
+      ...photo,
+      lightboxSrc: full.src,
+    };
+  })
+);
+---
+
+<section class="section section-deep-burgundy" id="gallery">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow eyebrow-gold" data-i18n="galleryEyebrow">Inside La Preferida · Real Photos</span>
+        <h2 class="section-title section-title-light" data-i18n="galleryTitle">Tour Our Market Aisles</h2>
+      </div>
+      <div class="gallery-filters" role="tablist" aria-label="Gallery category filter">
+        <button type="button" class="filter-pill filter-pill-dark is-active" data-gallery-filter="all" data-i18n="galAll">
+          All
+        </button>
+        <button type="button" class="filter-pill filter-pill-dark" data-gallery-filter="produce" data-i18n="galProduce">
+          Produce &amp; Spices
+        </button>
+        <button type="button" class="filter-pill filter-pill-dark" data-gallery-filter="bakery" data-i18n="galBakery">
+          Panadería &amp; Dairy
+        </button>
+        <button type="button" class="filter-pill filter-pill-dark" data-gallery-filter="aisles" data-i18n="galAisles">
+          Aisles &amp; Fiesta
+        </button>
+        <button type="button" class="filter-pill filter-pill-dark" data-gallery-filter="exterior" data-i18n="galExterior">
+          Storefront
+        </button>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid">
+      {
+        preparedPhotos.map((photo) => (
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-cat={photo.category}
+            data-full={photo.lightboxSrc}
+            data-caption-key={photo.captionKey}
+            data-caption={photo.captionDefault}
+          >
+            <Image
+              src={photo.image}
+              alt={photo.alt}
+              widths={[380, 620]}
+              sizes="(max-width: 720px) 100vw, (max-width: 1080px) 50vw, 25vw"
+              format="webp"
+              quality={82}
+              loading="lazy"
+            />
+            <span class="gallery-caption" data-i18n={photo.labelKey}>{photo.labelDefault}</span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>

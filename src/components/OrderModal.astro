@@ -1,0 +1,88 @@
+---
+import { BUSINESS } from "../data/business";
+---
+
+<div class="modal" id="order-modal" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <button type="button" class="modal-close" data-close-modal aria-label="Close butcher order dialog">&times;</button>
+
+    <div id="order-form-view">
+      <span class="eyebrow eyebrow-gold" data-i18n="modalEyebrow">La Preferida · Carnicería Counter</span>
+      <h2 id="order-modal-title" data-i18n="modalTitle">Prepare a Butcher Order or Stock Check</h2>
+      <p class="modal-sub" data-i18n="modalSub">
+        Tell us what fresh cuts or groceries you need. We’ll prepare a quick message or direct call to our
+        counter at {BUSINESS.phoneDisplay}.
+      </p>
+
+      <form id="order-form" novalidate>
+        <div class="form-row">
+          <label for="ord-item" data-i18n="lblItem">Carnicería Cut / Department</label>
+          <select id="ord-item" name="item" required>
+            <option value="Carne Arrachera (Unseasoned Skirt Steak)">Carne Arrachera (Unseasoned Skirt Steak)</option>
+            <option value="Bistec / Diezmillo (Fresh Beef Cuts)">Bistec / Diezmillo (Fresh Beef Cuts)</option>
+            <option value="Beef Ribs / Chamorro / Soup Cuts">Beef Ribs / Chamorro / Soup Cuts</option>
+            <option value="Pork Ribs / Shoulder / Carnitas Cuts">Pork Ribs / Shoulder / Carnitas Cuts</option>
+            <option value="Pork Chops / Chorizo / Seafood">Pork Chops / Chorizo / Seafood</option>
+            <option value="Fresh Chicken / Family Meat Pack">Fresh Chicken / Family Meat Pack</option>
+            <option value="Warm Tortillas & Pan Dulce Inquiry">Warm Tortillas &amp; Pan Dulce Inquiry</option>
+            <option value="Specialty Spice / Tamale Pot / Piñata Check">Specialty Spice / Tamale Pot / Piñata Check</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-row">
+            <label for="ord-amount" data-i18n="lblAmount">Approx. Amount / Style</label>
+            <select id="ord-amount" name="amount">
+              <option value="2–3 lbs · Unseasoned">2–3 lbs · Unseasoned</option>
+              <option value="4–6 lbs · Family Pack">4–6 lbs · Family Pack</option>
+              <option value="8+ lbs · Party / Carne Asada">8+ lbs · Party / Carne Asada</option>
+              <option value="Thin Sliced for Tacos">Thin Sliced for Tacos</option>
+              <option value="Just checking daily availability">Just checking daily availability</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="ord-window" data-i18n="lblWindow">Pickup Window</label>
+            <select id="ord-window" name="window">
+              <option value="Today · Morning (8 AM – 12 PM)">Today · Morning (8 AM – 12 PM)</option>
+              <option value="Today · Afternoon (12 PM – 5 PM)">Today · Afternoon (12 PM – 5 PM)</option>
+              <option value="Today · Evening (5 PM – 9 PM)">Today · Evening (5 PM – 9 PM)</option>
+              <option value="Tomorrow / This Weekend">Tomorrow / This Weekend</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label for="ord-name" data-i18n="lblName">Your Name</label>
+          <input id="ord-name" name="name" type="text" placeholder="Your first name" autocomplete="given-name" required />
+        </div>
+
+        <p class="form-error" id="order-error" role="alert"></p>
+        <button type="submit" class="btn btn-gold btn-full btn-lg" data-i18n="prepareOrder">
+          Prepare Counter Request
+        </button>
+      </form>
+    </div>
+
+    <div id="order-confirm-view" hidden>
+      <div class="confirm-check" aria-hidden="true">&#10003;</div>
+      <h2 data-i18n="confirmTitle">Your List Is Ready</h2>
+      <p class="modal-sub" data-i18n="confirmSub">
+        Call our Williamson Road store directly or send your pre-filled text message so our counter can assist
+        you right away.
+      </p>
+      <div class="confirm-summary" id="confirm-summary"></div>
+      <div class="confirm-actions">
+        <a href={BUSINESS.phoneHref} class="btn btn-gold btn-full btn-lg" data-i18n="callDirect">
+          Call {BUSINESS.phoneDisplay} Directly
+        </a>
+        <a id="sms-launch-btn" href={BUSINESS.phoneHref} class="btn btn-outline-light btn-full" data-i18n="sendSms">
+          Send Text to {BUSINESS.phoneDisplay}
+        </a>
+        <button type="button" class="btn btn-ghost-light btn-full" id="order-reset-btn" data-i18n="editOrder">
+          Edit Details
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

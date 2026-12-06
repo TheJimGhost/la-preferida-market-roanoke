@@ -1,0 +1,84 @@
+---
+import "../styles/global.css";
+import { BUSINESS } from "../data/business";
+import { buildStructuredData } from "../data/seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Tienda Y Carnicería Latina La Preferida — Fresh Butcher Shop & Latin Market | 4720 Williamson Rd, Roanoke VA",
+  description = "Tienda Y Carnicería Latina La Preferida at 4720 Williamson Rd, Roanoke, VA 24012. Spotless Latin grocery store & fresh unseasoned meat carnicería with warm tortillas, pan dulce, fresh tropical produce, spices, and SNAP/EBT. Open daily 8 AM–9 PM.",
+} = Astro.props;
+
+const siteOrigin = (Astro.site?.toString() ?? "https://lapreferidamarketroanoke.com").replace(/\/$/, "");
+const pathname = Astro.url.pathname;
+const canonicalUrl = `${siteOrigin}${pathname}`;
+const ogImageUrl = `${siteOrigin}/og-image.jpg`;
+const jsonLd = buildStructuredData(siteOrigin, pathname, title, description);
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="theme-color" content="#7d1e24" />
+
+    <!-- Local / GEO Meta Signals -->
+    <meta name="geo.region" content="US-VA" />
+    <meta name="geo.placename" content="Roanoke, Virginia" />
+    <meta name="geo.position" content={`${BUSINESS.lat};${BUSINESS.lng}`} />
+    <meta name="ICBM" content={`${BUSINESS.lat}, ${BUSINESS.lng}`} />
+
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={BUSINESS.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta
+      property="og:image:alt"
+      content="Tienda Y Carnicería Latina La Preferida storefront and signage at 4720 Williamson Rd in Roanoke, VA"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Inline SVG Favicon (Burgundy & Maize Gold Heritage Seal) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%237d1e24'/%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='none' stroke='%23d99a26' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='26' font-weight='700' fill='%23faf5ea'%3ELP%3C/text%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts: Merriweather + DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Merriweather:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- LocalBusiness / GroceryStore JSON-LD -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { initSite } from "../scripts/site";
+      initSite();
+    </script>
+  </body>
+</html>

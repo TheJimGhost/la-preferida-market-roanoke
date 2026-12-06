@@ -1,0 +1,108 @@
+---
+import { Image } from "astro:assets";
+import { BUSINESS, SHOP_IMAGES } from "../data/business";
+---
+
+<section class="hero" id="top">
+  <div class="hero-media" aria-hidden="true">
+    <Image
+      src={SHOP_IMAGES.produceFrutas}
+      alt=""
+      widths={[960, 1440]}
+      sizes="100vw"
+      format="webp"
+      quality={82}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero-scrim"></div>
+    <div class="hero-pattern"></div>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-kicker-row">
+        <span class="status-pill js-open-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span class="js-status-text">Open Daily · 8:00 AM – 9:00 PM</span>
+        </span>
+        <span class="hero-location-tag">4720 Williamson Rd · Roanoke, VA</span>
+      </div>
+
+      <p class="hero-bienvenidos" data-i18n="heroWelcome">
+        Bienvenidos · Tienda Y Carnicería Latina
+      </p>
+      <h1 class="hero-title" data-i18n-html="heroTitle">
+        Fresh Cuts.<br /><em>Authentic Latin Pantry.</em>
+      </h1>
+      <p class="hero-lead" data-i18n="heroLead">
+        Roanoke’s spotless, Latino-owned market and full-service carnicería on Williamson Road. Come for
+        unseasoned fresh-cut meats sliced to order, warm tortillas, pan dulce, tropical produce, and
+        hard-to-find spices from across Latin America.
+      </p>
+
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-gold btn-lg js-open-order" data-i18n="heroPrimaryCta">
+          Prepare Butcher Order
+        </button>
+        <a href="#carniceria" class="btn btn-outline-light btn-lg" data-i18n="heroSecondaryCta">
+          Explore Departments
+        </a>
+      </div>
+    </div>
+
+    <aside class="hero-proof-card" aria-label="Market highlights">
+      <div class="proof-card-top">
+        <div class="proof-rating-row">
+          <span class="proof-score">{BUSINESS.rating}</span>
+          <div>
+            <div class="proof-stars" aria-label="4.4 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+            <p class="proof-reviews" data-i18n="proofReviews">138 Verified Google Reviews</p>
+          </div>
+        </div>
+        <span class="proof-badge" data-i18n="proofOwnedBadge">Latino-Owned</span>
+      </div>
+
+      <dl class="proof-list">
+        <div>
+          <dt data-i18n="proofHoursKey">Open 7 Days</dt>
+          <dd data-i18n="proofHoursVal">Mon–Sun · 8:00 AM – 9:00 PM</dd>
+        </div>
+        <div>
+          <dt data-i18n="proofMeatKey">Carnicería</dt>
+          <dd data-i18n="proofMeatVal">Fresh Unseasoned Cuts · Sliced to Order</dd>
+        </div>
+        <div>
+          <dt data-i18n="proofPayKey">Payments</dt>
+          <dd data-i18n="proofPayVal">SNAP / EBT · Cards · NFC Tap-to-Pay</dd>
+        </div>
+        <div>
+          <dt data-i18n="proofSvcKey">Onsite</dt>
+          <dd data-i18n="proofSvcVal">Warm Tortillas · Panadería · Envíos</dd>
+        </div>
+      </dl>
+
+      <a
+        href={BUSINESS.directionsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="proof-directions-link"
+      >
+        <span data-i18n="getDirections">Directions to 4720 Williamson Rd</span>
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </aside>
+  </div>
+
+  <div class="hero-ribbon" aria-label="Store highlights strip">
+    <div class="container hero-ribbon-inner">
+      <span data-i18n="ribbon1">Fresh Unseasoned Carnicería</span>
+      <span class="ribbon-dot" aria-hidden="true">&bull;</span>
+      <span data-i18n="ribbon2">Warm Tortillas &amp; Pan de Huevo</span>
+      <span class="ribbon-dot" aria-hidden="true">&bull;</span>
+      <span data-i18n="ribbon3">Spotless Organized Aisles</span>
+      <span class="ribbon-dot" aria-hidden="true">&bull;</span>
+      <span data-i18n="ribbon4">SNAP / EBT Accepted</span>
+    </div>
+  </div>
+</section>

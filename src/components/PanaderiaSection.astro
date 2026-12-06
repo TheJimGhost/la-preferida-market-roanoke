@@ -1,0 +1,75 @@
+---
+import { Image } from "astro:assets";
+import { SHOP_IMAGES } from "../data/business";
+---
+
+<section class="section section-linen" id="panaderia">
+  <div class="container">
+    <div class="panaderia-grid">
+      <div class="panaderia-media reveal">
+        <div class="media-frame-featured">
+          <Image
+            src={SHOP_IMAGES.panaderiaDulce}
+            alt="Panadería cases stocked with fresh pan dulce, conchas, and sweet breads beneath colorful hanging piñatas at La Preferida"
+            widths={[560, 960]}
+            sizes="(max-width: 960px) 100vw, 48vw"
+            format="webp"
+            quality={84}
+            loading="lazy"
+          />
+          <div class="media-caption-bar">
+            <span data-i18n="panPhotoCaption">
+              Self-serve panadería cases &amp; festive piñatas inside La Preferida
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panaderia-copy reveal">
+        <span class="eyebrow eyebrow-burgundy" data-i18n="panEyebrow">Warm Tortillas &amp; Panadería</span>
+        <h2 class="section-title" data-i18n="panTitle">
+          Warm Tortillas for the Table. Fresh Pan Dulce for Coffee.
+        </h2>
+        <p class="section-intro" data-i18n="panLead">
+          Pair your fresh meat counter cuts with stacks of warm corn tortillas and sweet bread straight from
+          our stocked bakery cases—favorites across Roanoke for weekday dinners and Sunday mornings.
+        </p>
+
+        <div class="panaderia-features">
+          <article class="pan-feature-card">
+            <div class="pan-feature-icon" aria-hidden="true">01</div>
+            <div>
+              <h3 data-i18n="panFeat1Title">Warm Fresh Tortillas</h3>
+              <p data-i18n="panFeat1Text">
+                Soft, warm tortillas stocked fresh so you can go straight from our counter to dinner without
+                settling for dry supermarket packs.
+              </p>
+            </div>
+          </article>
+
+          <article class="pan-feature-card">
+            <div class="pan-feature-icon" aria-hidden="true">02</div>
+            <div>
+              <h3 data-i18n="panFeat2Title">Pan de Huevo, Conchas &amp; Pastries</h3>
+              <p data-i18n="panFeat2Text">
+                Self-serve bakery cabinets stocked with traditional pan dulce, pan de huevo, empanadas, and
+                specialty pastries from beloved local Latin bakeries.
+              </p>
+            </div>
+          </article>
+
+          <article class="pan-feature-card">
+            <div class="pan-feature-icon" aria-hidden="true">03</div>
+            <div>
+              <h3 data-i18n="panFeat3Title">Sweets, Chocolate &amp; Cafecito</h3>
+              <p data-i18n="panFeat3Text">
+                Pick up Carlos V chocolate, Mazapán de la Rosa, Mexican candies, and traditional teas right
+                alongside the bakery aisle.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

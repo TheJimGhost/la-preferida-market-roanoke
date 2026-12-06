@@ -1,0 +1,123 @@
+---
+import { BUSINESS, BUTCHER_CUTS } from "../data/business";
+---
+
+<section class="section section-parchment" id="carniceria">
+  <div class="container">
+    <div class="section-head section-head-split reveal">
+      <div>
+        <span class="eyebrow eyebrow-burgundy" data-i18n="carnEyebrow">Carnicería · Fresh Butcher Counter</span>
+        <h2 class="section-title" data-i18n="carnTitle">Unseasoned Fresh Cuts, Sliced Your Way</h2>
+        <p class="section-intro" data-i18n="carnIntro">
+          Unlike markets that pre-season every tray, our back-counter carnicería keeps fresh beef, pork,
+          and poultry unseasoned so you control the marinade at home—cut quickly and cleanly by polite,
+          bilingual butchers at fair everyday prices.
+        </p>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Butcher cut categories">
+        <button
+          type="button"
+          class="filter-pill is-active"
+          data-cut-filter="all"
+          role="tab"
+          aria-selected="true"
+          data-i18n="tabAllCuts"
+        >
+          All Cuts
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-cut-filter="beef"
+          role="tab"
+          aria-selected="false"
+          data-i18n="tabBeef"
+        >
+          Beef / Res
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-cut-filter="pork"
+          role="tab"
+          aria-selected="false"
+          data-i18n="tabPork"
+        >
+          Pork / Puerco
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-cut-filter="poultry"
+          role="tab"
+          aria-selected="false"
+          data-i18n="tabPoultry"
+        >
+          Poultry &amp; Packs
+        </button>
+      </div>
+    </div>
+
+    <div class="butcher-promise-grid reveal">
+      <div class="promise-chip">
+        <strong data-i18n="prom1Title">Unseasoned by Default</strong>
+        <span data-i18n="prom1Sub">Buy Carne Arrachera &amp; bistec ready for your own family spices.</span>
+      </div>
+      <div class="promise-chip">
+        <strong data-i18n="prom2Title">Cut Cleanly to Order</strong>
+        <span data-i18n="prom2Sub">Fast, careful trimming—thick for the grill or thin for tacos.</span>
+      </div>
+      <div class="promise-chip">
+        <strong data-i18n="prom3Title">Fair Local Pricing</strong>
+        <span data-i18n="prom3Sub">Honest per-pound value &amp; SNAP/EBT accepted at checkout.</span>
+      </div>
+    </div>
+
+    <div class="cuts-grid" id="cuts-grid">
+      {
+        BUTCHER_CUTS.map((cut) => (
+          <article class="cut-card reveal" data-category={cut.category}>
+            <div class="cut-card-top">
+              <span class="cut-tag" data-i18n={cut.tagKey}>{cut.tagDefault}</span>
+              <span class="cut-es-badge">{cut.spanishLabel}</span>
+            </div>
+            <h3 data-i18n={cut.nameKey}>{cut.nameDefault}</h3>
+            <p data-i18n={cut.descKey}>{cut.descDefault}</p>
+            <div class="cut-card-footer">
+              <span class="cut-prep" data-i18n={cut.prepKey}>{cut.prepDefault}</span>
+              <button
+                type="button"
+                class="cut-action js-open-order"
+                data-item={cut.orderValue}
+                data-i18n="cutRequestBtn"
+              >
+                Inquire / Order &rarr;
+              </button>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="counter-banner reveal">
+      <div>
+        <h3 data-i18n="carnBannerTitle">
+          Planning a weekend Carne Asada, Tamalada, or family cookout?
+        </h3>
+        <p data-i18n="carnBannerSub">
+          Call ahead to check daily counter cuts or prepare a quick list for pickup at 4720 Williamson Rd.
+          Open daily 8:00 AM – 9:00 PM.
+        </p>
+      </div>
+      <div class="counter-banner-actions">
+        <button type="button" class="btn btn-gold js-open-order" data-i18n="ctaMeatCounter">
+          Butcher Order
+        </button>
+        <a href={BUSINESS.phoneHref} class="btn btn-outline-light" data-i18n="callShop">
+          Call {BUSINESS.phoneDisplay}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
